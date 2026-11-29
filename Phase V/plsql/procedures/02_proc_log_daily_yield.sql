@@ -1,12 +1,11 @@
-/*
+
 Name: Irumva Amani
-Student ID: 29765
-Group: B
-Project: Livestock Production and Productivity Analysis System
-Script: 02_proc_log_daily_yield.sql
+
+Project: Livestock Production & productivity Analysis System
+Script: proc_log_daily_yield.
 Purpose: Record one animal's milk yield for a day, rejecting
          out-of-range yields, unknown animals and duplicates.
-*/
+
 CREATE OR REPLACE PROCEDURE proc_log_daily_yield (
   p_tag_id     IN livestock_registry.tag_id%TYPE,
   p_log_date   IN production_log.log_date%TYPE,
