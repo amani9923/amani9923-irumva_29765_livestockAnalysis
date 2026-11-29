@@ -45,10 +45,9 @@ Phase III
 - [07_load_tables.sql](database/PHASE%20IV/DML/07_load_tables.sql)
 
 **Test scripts (database/PHASE IV/tests/):**
-- [08_constraint_tests.sql](database/PHASE%20IV/tests/08_constraint_tests.sql)
-- [09_cascade_tests.sql](database/PHASE%20IV/tests/09_cascade_tests.sql)
-- [10_validation.sql](database/PHASE%20IV/tests/10_validation.sql)
-
+- [08_constraint_tests.sql](database/PHASE%20IV/%20tests/08_constraint_tests.sql)
+- [09_cascade_tests.sql](database/PHASE%20IV/%20tests/09_cascade_tests.sql)
+- [10_validation.sql](database/PHASE%20IV/%20tests/10_validation.sql)
 **Evidence Screenshots (docs/phase IV/screenshot/):**
 - [01 Create Tables](docs/phase%20IV/screenshot/01_create_tables.png)
 - [03 Indexes](docs/phase%20IV/screenshot/03_indexes.png)
