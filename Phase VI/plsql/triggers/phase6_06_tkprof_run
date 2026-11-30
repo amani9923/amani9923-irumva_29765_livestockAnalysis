@@ -1,1 +1,19 @@
+tkprof "C:\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_22072_TXN_A.trc" "C:\trace\txn_a_tkprof.txt" sys=no sort=prsela,exeela,fchela
 
+tkprof "C:\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_22072_TXN_B.trc" "C:\trace\txn_b_tkprof.txt" sys=no sort=prsela,exeela,fchela
+
+"C:\...\bin\tkprof.exe" "C:\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_22072_TXN_A.trc" "C:\trace\txn_a_tkprof.txt" sys=no sort=prsela,exeela,fchela
+
+
+dir C:\trace
+
+mkdir C:\trace
+
+tkprof "C:\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_22072_TXN_A.trc" "C:\trace\txn_a_tkprof.txt" sys=no sort=prsela,exeela,fchela
+
+
+
+tkprof "C:\ORACLE\diag\rdbms\orcl\orcl\trace\orcl_ora_22072_TXN_B.trc" "C:\trace\txn_b_tkprof.txt" sys=no sort=prsela,exeela,fchela
+
+
+dir C:\trace
