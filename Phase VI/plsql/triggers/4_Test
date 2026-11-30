@@ -1,1 +1,26 @@
+SELECT trigger_name, table_name, triggering_event, status
+FROM   user_triggers
+ORDER  BY table_name;
+
+SELECT name, type, line, text FROM user_errors;
+
+
+
+
+
+
+SET SERVEROUTPUT ON
+BEGIN
+  pkg_rule_clock.set_test_date(DATE '2026-11-30');   -- a Monday
+  BEGIN
+    DELETE FROM production_log WHERE tag_id = 'NO_SUCH_COW';
+    DBMS_OUTPUT.PUT_LINE('Delete was allowed (unexpected)');
+  EXCEPTION WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE(SQLERRM);
+  END;
+  pkg_rule_clock.clear_test_date;
+END;
+/
+SELECT db_user, table_name, operation, result, reason FROM audit_log ORDER BY log_id DESC FETCH FIRST 3 ROWS ONLY;
+
 
