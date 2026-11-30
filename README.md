@@ -58,7 +58,11 @@ Phase III
 - [04 Views](docs/phase%20IV/screenshot/04_view.png)
 - [05 Staging Load](docs/phase%20IV/screenshot/05_staging_laod.png)
 
-
+- [06 Clean](docs/phase%20IV/screenshot/06_clean.png)
+- [07 Load Tables](docs/phase%20IV/screenshot/07_load_tables.png)
+- [08 Constraint Tests](docs/phase%20IV/screenshot/08_contrast_test.png)
+- [09 Referential Actions Proof](docs/phase%20IV/screenshot/09_proof.png)
+- [10 Validation Proof](docs/phase%20IV/screenshot/10%20proof.png)
 
 
 
@@ -110,8 +114,3 @@ Phase III
 
 
 
-- [06 Clean](docs/phase%20IV/screenshot/06_clean.png)
-- [07 Load Tables](docs/phase%20IV/screenshot/07_load_tables.png)
-- [08 Constraint Tests](docs/phase%20IV/screenshot/08_contrast_test.png)
-- [09 Referential Actions Proof](docs/phase%20IV/screenshot/09_proof.png)
-- [10 Validation Proof](docs/phase%20IV/screenshot/10%20proof.png)
