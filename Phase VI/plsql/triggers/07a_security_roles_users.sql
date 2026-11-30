@@ -37,3 +37,62 @@ GRANT CREATE SESSION TO app_nopriv;
 GRANT role_livestock_reader TO app_reader;
 GRANT role_livestock_clerk  TO app_clerk;
 -- app_nopriv gets nothing except the right to log in
+
+
+
+
+Test
+
+SET SERVEROUTPUT ON SIZE UNLIMITED
+DECLARE
+  v_n NUMBER;
+  v_x VARCHAR2(100);
+  PROCEDURE show(p_test VARCHAR2, p_expected VARCHAR2, p_actual VARCHAR2) IS
+  BEGIN
+    DBMS_OUTPUT.PUT_LINE(RPAD(p_test,52) || RPAD(p_expected,11) ||
+      CASE WHEN INSTR(p_actual, p_expected) > 0 THEN 'PASS  ' ELSE 'FAIL  ' END
+      || SUBSTR(p_actual,1,60));
+  END;
+BEGIN
+  DBMS_OUTPUT.PUT_LINE(RPAD('TEST',52) || RPAD('EXPECTED',11) || 'RESULT / ACTUAL');
+
+  proc_find_animals_unsafe('CATTLE_000001', v_n);
+  show('T01 normal input, unsafe version','rows=1','rows=' || v_n);
+
+  proc_find_animals_unsafe('x'' OR ''1''=''1', v_n);
+  show('T02 ATTACK works on the UNSAFE version (demo)','rows=862','rows=' || v_n);
+
+  proc_find_animals_safe('CATTLE_000001', v_n);
+  show('T03 normal input, safe version','rows=1','rows=' || v_n);
+
+  proc_find_animals_safe('x'' OR ''1''=''1', v_n);
+  show('T04 ATTACK FAILS on the SAFE version','rows=0','rows=' || v_n);
+
+  BEGIN proc_find_animals_safe(NULL, v_n);
+        show('T05 NULL input rejected','ORA-20006','SUCCESS');
+  EXCEPTION WHEN OTHERS THEN show('T05 NULL input rejected','ORA-20006',SQLERRM); END;
+
+  -- table and column NAMES cannot be bind variables: validate them with DBMS_ASSERT
+  BEGIN v_x := DBMS_ASSERT.SIMPLE_SQL_NAME('farm_units');
+        show('T06 valid object name accepted','farm_units','farm_units');
+  EXCEPTION WHEN OTHERS THEN show('T06 valid object name accepted','farm_units',SQLERRM); END;
+  BEGIN v_x := DBMS_ASSERT.SIMPLE_SQL_NAME('farm_units; DROP TABLE breed');
+        show('T07 injected object name rejected','ORA-44003','SUCCESS');
+  EXCEPTION WHEN OTHERS THEN show('T07 injected object name rejected','ORA-44003',SQLERRM); END;
+END;
+/
+
+
+
+
+
+SELECT * FROM irumva_admin.farm_units;
+
+
+
+
+
+
+
+
+
