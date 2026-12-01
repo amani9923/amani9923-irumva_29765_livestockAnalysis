@@ -105,6 +105,50 @@ Phase III
 - Analytics: [Rank](Phase%20V/Screenshot_evidence/analysis/01_rank_cows_by_breed_analysis.png) · [Lag](Phase%20V/Screenshot_evidence/analysis/02_lag_yield_by_breed_analy.png) · [Running total](Phase%20V/Screenshot_evidence/analysis/03_running_total_by_unitanalysis.png) · [NTILE](Phase%20V/Screenshot_evidence/analysis/04_ntile_feed_efficiencyanalysis.png)
 
 
+  # Phase VI — Advanced Programming and Auditing
+
+This phase covers the implementation of database triggers to enforce complex business rules (weekday and holiday restrictions), autonomous transaction auditing, SQL Trace/TKPROF performance analysis, and database security (roles and SQL injection prevention).
+
+## SQL Scripts (`plsql/triggers/`):
+
+*   [01_holidays_audit_tables.sql](plsql/triggers/01_holidays_audit_tables.sql)
+*   [02a_pkg_rule_clock.sql](plsql/triggers/02a_pkg_rule_clock.sql)
+*   [02b_fn_check_day.sql](plsql/triggers/02b_fn_check_day.sql)
+*   [03_proc_log_audit.sql](plsql/triggers/03_proc_log_audit.sql)
+*   [04a_proc_enforce_rule.sql](plsql/triggers/04a_proc_enforce_rule.sql)
+*   [04b_simple_triggers.sql](plsql/triggers/04b_simple_triggers.sql)
+*   [04c_compound_trigger.sql](plsql/triggers/04c_compound_trigger.sql)
+*   [05_test_rule_enforcement.sql](plsql/triggers/05_test_rule_enforcement.sql)
+*   [06a_trace_transaction_a.sql](plsql/triggers/06a_trace_transaction_a.sql)
+*   [06b_trace_transaction_b.sql](plsql/triggers/06b_trace_transaction_b.sql)
+*   [07a_security_roles_users.sql](plsql/triggers/07a_security_roles_users.sql)
+*   [4_Test.sql](plsql/triggers/4_Test.sql)
+
+## Reports & Trace Files:
+
+*   [Phase VI Report PDF](plsql/triggers/Phase_VI_Report_Advanced_Programming_and_Auditing.pdf)
+*   [TKPROF Run Output](plsql/triggers/phase6_06_tkprof_run)
+
+## Evidence Screenshots (`screenshot Evidence/`):
+
+*   [Holidays and Audit Tables](screenshot%20Evidence/01_holidays_audit_tables.png)
+*   [Rule Clock Package](screenshot%20Evidence/02a_pkg_rule_clock.png)
+*   [Function Compiled](screenshot%20Evidence/02b_function_compiled.png)
+*   [Audit Procedure Compiled](screenshot%20Evidence/03_proc_compiled.png)
+*   [Enforce Rule Procedure](screenshot%20Evidence/04a_proc_enforce_rule.png)
+*   [Simple Triggers](screenshot%20Evidence/04b_simple_triggers.png)
+*   [Audit Log Test](screenshot%20Evidence/05_audit_log.png)
+*   [Trace Transaction A](screenshot%20Evidence/06a_trace_transaction_a.png)
+*   [Trace Transaction B](screenshot%20Evidence/06b_trace_transaction_b.png)
+*   [SQL Injection Evidence](screenshot%20Evidence/07_a.ii%20evidence.png)
+*   [Security Roles Users](screenshot%20Evidence/07a_security_roles_users.png)
+*   [Rule Enforcement Test](screenshot%20Evidence/4_full.png)
+*   [Trigger Testing](screenshot%20Evidence/4_tasting.png)
+*   [TKPROF Run Screenshot](screenshot%20Evidence/phase6_06_tkprof_run.png)
+
+  
+
+
 # Phase VII — Documentation, Innovation & Presentation
 
 This phase contains the innovation component, which includes database views, functions, and procedures designed to turn raw data into decision-ready reports.
