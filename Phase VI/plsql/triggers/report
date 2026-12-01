@@ -1,1 +1,173 @@
+# Phase VI Report: Advanced Programming and Auditing
 
+**Name:** Irumva Amani
+**Student ID:** 29765
+**Group:** B
+**Project:** Livestock Production and Productivity Analysis System
+**Course:** INSY 8311 – Database Development with PL/SQL
+**Instructor:** Eric Maniraguha
+**Database (PDB):** tue_29765_irumva_livestock_db
+
+---
+
+## 1. Summary
+
+The mandatory rule is: *employees cannot INSERT, UPDATE or DELETE on weekdays (Monday to Friday) or on public holidays of the upcoming month.* I enforced it on all eight livestock tables with seven simple triggers and one compound trigger. Every attempt, allowed or denied, is written to an audit log. I also traced two transactions with SQL Trace and TKPROF, and applied role-based security with SQL injection protection.
+
+| Object | Purpose |
+|---|---|
+| `holidays` | Public holiday dates, one row per date |
+| `audit_log` | Every attempt: user, date and time, table, operation, result, reason |
+| `pkg_rule_clock` | Gives the rule "today"; lets me test with a pretend date |
+| `fn_check_day` | Returns WEEKDAY, HOLIDAY or ALLOWED for a day |
+| `proc_log_audit` | Writes an audit row (autonomous transaction) |
+| `proc_enforce_rule` | Applies the rule, logs it, raises a clear error when denied |
+| 7 simple triggers | One per table (statement level, BEFORE) |
+| `trg_production_log_compound` | Compound trigger on `production_log` |
+| Roles and users | `role_livestock_reader`, `role_livestock_clerk`, `app_reader`, `app_clerk`, `app_nopriv` |
+
+---
+
+## 2. Answers to the questions
+
+### Question 1: Holidays. How does the function decide which holidays belong to "the upcoming month", and what happens at the end of a month or a year?
+
+`fn_check_day` takes the current date from `pkg_rule_clock.today` and builds a window from **today to the same date one month later**, using `ADD_MONTHS(today, 1)`. A day is a holiday only if it is in the `holidays` table **and** falls inside that window. The holiday check runs first, so a holiday that lands on a weekday returns HOLIDAY and not WEEKDAY.
+
+Because the window is built with `ADD_MONTHS`, it rolls over month ends and year ends correctly. From 31 December 2026, the window reaches 31 January 2027, so 1 January 2027 (New Year's Day) is inside it and is treated as a holiday. From 30 November 2026, the same day is outside the window and is treated as a normal Friday. Both cases are tested (tests T07 and T09 of the function test).
+
+[INSERT: phase6_02_function_tests.png]
+
+### Question 2: Triggers. Why did you need a compound trigger? What problem would you face if you used only simple triggers?
+
+On `production_log` I needed to do three things: check the rule **before** the statement, **count the rows** the statement changes, and write **one** audit entry **after** the statement finishes. A simple row-level trigger fires once per row, so a bulk update of 50 rows would write 50 audit entries and flood the log. A simple statement-level trigger writes only one entry, but it cannot know how many rows changed. Two separate simple triggers cannot share a variable, so they cannot combine the two.
+
+The compound trigger has four timing points in one object that share the variables `g_operation` and `g_rows`:
+- `BEFORE STATEMENT` enforces the rule and resets the counter.
+- `AFTER EACH ROW` adds one to the counter.
+- `AFTER STATEMENT` writes a single audit row such as "50 row(s) changed".
+
+Test T06 proves it: a 50-row update added exactly one audit row.
+
+The other seven tables use simple statement-level triggers, because they only need the rule check and a single log entry.
+
+[INSERT: phase6_04_triggers_compiled.png]
+
+### Question 3: Auditing. When an action is denied, the change is cancelled. How do you make sure the denied attempt is still saved in the audit log?
+
+The trigger raises an error to deny the action, and Oracle then rolls back everything done by that statement. A normal `INSERT INTO audit_log` would be rolled back with it. To avoid that, `proc_log_audit` uses `PRAGMA AUTONOMOUS_TRANSACTION`, so it runs in its own separate transaction and commits only its own row. The log row therefore survives the rollback of the denied change.
+
+Proof (test T03 of the audit procedure): a farm unit was inserted, a DENIED audit row was written, and the main transaction was rolled back. The result was `units=0 logs=1`: the change was undone, but the log entry stayed.
+
+[INSERT: phase6_03_proc_tests.png]
+[INSERT: phase6_04_smoke_test.png]
+
+### Question 4: Performance. Using your TKPROF output, how do the two transactions differ in parse, execute and fetch counts and times? What would you change?
+
+I traced two transactions with `ALTER SESSION SET SQL_TRACE = TRUE`, formatted the trace files with TKPROF, and compared the `UPDATE production_log` statement.
+
+- **Transaction A:** one `UPDATE` statement changing all 862 rows.
+- **Transaction B:** 20 separate single-row `UPDATE` statements in a loop.
+
+| | Parse count | Execute count | Fetch count | Rows | CPU (s) | Elapsed (s) |
+|---|---|---|---|---|---|---|
+| Transaction A | [FILL IN] | [FILL IN] | [FILL IN] | [FILL IN] | [FILL IN] | [FILL IN] |
+| Transaction B | [FILL IN] | [FILL IN] | [FILL IN] | [FILL IN] | [FILL IN] | [FILL IN] |
+
+**Reading the result** (check this against your numbers before submitting): Transaction B executes the statement about 20 times against once for A, so it makes many more calls to the database for far fewer rows. Each call has a fixed cost, so B spends more time per row. The statement is parsed once and reused, so the parse counts stay low in both.
+
+**What I would change:** write bulk changes as one set-based statement, or use `FORALL` with `BULK COLLECT` (as `bulk_health_check` in my Phase V package does), instead of row-by-row loops. The trace also shows the extra statements run by the triggers and the audit procedure, which is the cost of auditing every change.
+
+[INSERT: phase6_06_trace_a.png]
+[INSERT: phase6_06_trace_b.png]
+[INSERT: phase6_06_tkprof_run.png]
+[INSERT: phase6_06_tkprof_a_update.png]
+[INSERT: phase6_06_tkprof_b_update.png]
+
+Trace files are in the repository folder `trace/`: `txn_a_tkprof.txt` and `txn_b_tkprof.txt`.
+
+### Question 5: Access control. Who can do what in your database, and how did you enforce it?
+
+Access is given through roles (least privilege), not directly to users.
+
+| User | Role | Can do | Cannot do |
+|---|---|---|---|
+| `irumva_admin` | DBA | Everything | none |
+| `app_clerk` | `role_livestock_clerk` | Read all eight tables; run `proc_log_daily_yield` and `proc_add_health_intervention` | INSERT, UPDATE or DELETE directly |
+| `app_reader` | `role_livestock_reader` | Read all eight tables | Change anything |
+| `app_nopriv` | none | Log in only | See any data |
+
+Enforcement is by `GRANT SELECT` and `GRANT EXECUTE` to the roles, and by the weekday and holiday triggers, which apply to everyone, including the procedures the clerk calls.
+
+Tests: `app_nopriv` running `SELECT * FROM irumva_admin.farm_units` got `ORA-00942: table or view does not exist`. `app_reader` could read the table (582 rows) but its `DELETE` got `ORA-01031: insufficient privileges`.
+
+[INSERT: phase6_07a_roles.png]
+[INSERT: phase6_07a_nopriv_blocked.png]
+[INSERT: phase6_07a_reader_blocked.png]
+
+### Question 6: SQL injection. Where could it happen, how did you test it, and how did you prevent it?
+
+**Where:** SQL injection is only possible where SQL text is built by joining strings (dynamic SQL). My Phase V and Phase VI code uses static SQL with variables, which Oracle binds automatically, so it is already protected. Dynamic SQL is the only risk, for example a search procedure that joins the user's text into the query.
+
+**How I tested it:** I created a deliberately unsafe procedure, `proc_find_animals_unsafe`, that joins the input into the SQL text, and a safe version, `proc_find_animals_safe`, that uses a bind variable. I attacked both with the input `x' OR '1'='1`:
+
+| Test | Result |
+|---|---|
+| Attack on the unsafe version | Returned 862 rows (all animals): the attack worked |
+| Same attack on the safe version | Returned 0 rows: the attack failed |
+| NULL input on the safe version | Rejected with `ORA-20006` |
+| Hostile object name `farm_units; DROP TABLE breed` | Rejected by `DBMS_ASSERT` with `ORA-44003` |
+
+**How I prevent it:** bind variables (`USING`), input validation, `DBMS_ASSERT` for table and column names (which cannot be bind variables), and least-privilege users. The unsafe demo procedure was dropped after the test.
+
+[INSERT: phase6_07b_injection_tests.png]
+
+### Question 7: Testing. Your rule depends on the current date. How did you test weekend and holiday behaviour on a normal weekday?
+
+I created a small package, `pkg_rule_clock`, that returns "today". Normally it returns the real date, but `set_test_date` lets me pretend it is any date for my session, and `clear_test_date` goes back to the real date. `fn_check_day` and all the triggers use this package, so the test exercises the real code, with no copy of the logic and no need to wait for a weekend. I never leave a test date set after a test.
+
+| Test | Pretend date | Expected |
+|---|---|---|
+| INSERT, UPDATE, DELETE on a weekday | Monday 30 Nov 2026 | Denied (`ORA-20020`) |
+| INSERT on a weekend | Saturday 5 Dec 2026 | Allowed |
+| INSERT on a holiday | Friday 25 Dec 2026 | Denied (`ORA-20021`) |
+
+[INSERT: phase6_05_tests.png]
+
+### Question 8: Feedback. What worked well, what was difficult, and what would you improve?
+
+*(Edit this section so it describes your own experience.)*
+
+- **What worked well:** the autonomous transaction solved the audit problem cleanly. The pretend-date clock made the date-dependent rule easy to test. Using one shared procedure (`proc_enforce_rule`) kept every trigger short and every message consistent.
+- **What was difficult:** once the triggers were active, my earlier Phase IV and V scripts were blocked on weekdays, so I had to set the pretend weekend date before running them. Finding and running TKPROF from the command line, and reading its output, took time. One of my tests also failed at first because my check was too strict (it expected exactly one denied entry, but several denied attempts had correctly been logged).
+- **What I would improve with more time:** add the movable holidays (Good Friday, Eid) automatically, separate the audit log by table for faster queries, and add a scheduled job to archive old audit rows.
+
+---
+
+## 3. Tests shown (checklist from the assignment)
+
+| Test | Result | Evidence |
+|---|---|---|
+| INSERT, UPDATE and DELETE on a weekday are denied | Pass | phase6_05_tests.png |
+| INSERT on a weekend is allowed | Pass | phase6_05_tests.png |
+| INSERT on a holiday is denied | Pass | phase6_05_tests.png |
+| Every attempt appears in the audit log with the user's name | Pass | phase6_05_audit_log.png |
+| The error message for a denied action is clear | Pass | phase6_05_denied_message.png |
+| TKPROF output for both traced transactions | Done | phase6_06_tkprof_*.png, `trace/` |
+| An SQL injection attempt fails | Pass | phase6_07b_injection_tests.png |
+| A user without the required privileges is blocked | Pass | phase6_07a_nopriv_blocked.png |
+
+[INSERT: phase6_05_audit_log.png]
+[INSERT: phase6_05_denied_message.png]
+
+---
+
+## 4. Repository locations
+
+| Item | Folder |
+|---|---|
+| Trigger and function code | `plsql/triggers/` |
+| Audit log queries | `queries/` |
+| TKPROF output | `trace/` |
+| Screenshots (PDB name visible) | `screenshots/` |
+| This report | `docs/phase6_report.pdf` |
