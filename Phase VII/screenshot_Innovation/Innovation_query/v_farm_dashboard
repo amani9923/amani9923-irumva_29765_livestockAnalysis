@@ -24,3 +24,18 @@ LEFT JOIN livestock_registry lr ON fu.unit_id = lr.unit_id
 LEFT JOIN production_log pl ON lr.tag_id = pl.tag_id AND pl.log_date = TRUNC(SYSDATE)
 LEFT JOIN health_interventions hi ON lr.tag_id = hi.tag_id AND hi.intervention_date >= TRUNC(SYSDATE) - 30
 GROUP BY fu.unit_id, fu.unit_name, fu.location;
+
+
+
+Test
+
+SELECT unit_id, unit_name, total_animals, total_milk_today, feed_consumed_30d, milk_per_kg_feed
+FROM   v_farm_dashboard
+ORDER  BY total_milk_today DESC NULLS LAST, unit_id
+FETCH FIRST 5 ROWS ONLY;
+
+
+
+
+
+
