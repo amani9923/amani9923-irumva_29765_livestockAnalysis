@@ -109,7 +109,7 @@ Phase III
 
 This phase covers the implementation of database triggers to enforce complex business rules (weekday and holiday restrictions), autonomous transaction auditing, SQL Trace/TKPROF performance analysis, and database security (roles and SQL injection prevention).
 
-## SQL Scripts (`plsql/triggers/`):
+## SQL Scripts (plsql/triggers/):
 
 *   [01_holidays_audit_tables.sql](plsql/triggers/01_holidays_audit_tables.sql)
 *   [02a_pkg_rule_clock.sql](plsql/triggers/02a_pkg_rule_clock.sql)
@@ -129,7 +129,7 @@ This phase covers the implementation of database triggers to enforce complex bus
 *   [Phase VI Report PDF](plsql/triggers/Phase_VI_Report_Advanced_Programming_and_Auditing.pdf)
 *   [TKPROF Run Output](plsql/triggers/phase6_06_tkprof_run)
 
-## Evidence Screenshots (`screenshot Evidence/`):
+## Evidence Screenshots (screenshot Evidence/):
 
 *   [Holidays and Audit Tables](screenshot%20Evidence/01_holidays_audit_tables.png)
 *   [Rule Clock Package](screenshot%20Evidence/02a_pkg_rule_clock.png)
