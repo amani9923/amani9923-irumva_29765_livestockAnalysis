@@ -109,7 +109,7 @@ Phase III
 
 This phase contains the innovation component, which includes database views, functions, and procedures designed to turn raw data into decision-ready reports.
 
-## SQL Scripts (`Query of Innovation/`):
+## SQL Scripts (Query of Innovation/):
 
 *   [v_farm_dashboard.sql](Query%20of%20Innovation/v_farm_dashboard.sql)
 *   [v_health_alerts.sql](Query%20of%20Innovation/v_health_alerts.sql)
@@ -118,7 +118,7 @@ This phase contains the innovation component, which includes database views, fun
 *   [proc_generate_daily_brief.sql](Query%20of%20Innovation/Object%205:%20proc_generate_daily_brief.sql)
 *   [08b_innovation_tests.sql](Query%20of%20Innovation/The%20Test%20all%20Innovation.sql)
 
-## Evidence Screenshots (`screenshot of innovation/`):
+## Evidence Screenshots (screenshot of innovation/):
 
 *   [Dashboard Test Output](screenshot%20of%20innovation/7%20the%20Dashboard%20Test.png)
 *   [Health Alerts Output](screenshot%20of%20innovation/v_health_alerts.png)
