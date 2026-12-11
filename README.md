@@ -1,4 +1,17 @@
 # amani9923-irumva_29765_LIVESTOCK PRODUCTION AND PRODUCTIVITY MANAGEMENT SYSTEM
+
+
+
+## Phase I — Business Process & Documentation
+
+*   [Business Process Explanation (PDF)](docs/business_process/Business_process_explanation.pdf)
+*   [Business Process Link](docs/business_process/business_process-link)
+*   [Business Process Diagram (Image)](docs/business_process/business_process_diagram.png)
+
+
+
+
+
 ## Phase II — Data Sourcing, Normalization and Logical Design
 
 * **Raw Data:** [data/raw/global_cattle_milk_yield_prediction_dataset.csv](data/raw/global_cattle_milk_yield_prediction_dataset.csv)
