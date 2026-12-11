@@ -1,11 +1,18 @@
  Phase VII: Innovation Component
 
 Project: Livestock Production and Productivity Analysis System
+
+
 Student: Irumva Amani 
-29765
+
+
+ID: 29765
+
+
 Database: tue_29765_irumva_livestock_db
 
  What is this?
+ 
 This folder contains the innovation component for Phase VII. To make the raw database tables easier to use, I created a reporting layer consisting of four views, one function, and one procedure.
 
  What is inside?
