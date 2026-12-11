@@ -149,28 +149,6 @@ This phase covers the implementation of database triggers to enforce complex bus
   
 
 
-# Phase VII — Documentation, Innovation & Presentation
-
-This phase contains the innovation component, which includes database views, functions, and procedures designed to turn raw data into decision-ready reports.
-
-## SQL Scripts (Query of Innovation/):
-
-*   [v_farm_dashboard.sql](Query%20of%20Innovation/v_farm_dashboard.sql)
-*   [v_health_alerts.sql](Query%20of%20Innovation/v_health_alerts.sql)
-*   [fn_animal_productivity_rank.sql](Query%20of%20Innovation/fn_animal_productivity_rank.sql)
-*   [v_production_trend.sql](Query%20of%20Innovation/Object%204:%20v_production_trend.sql)
-*   [proc_generate_daily_brief.sql](Query%20of%20Innovation/Object%205:%20proc_generate_daily_brief.sql)
-*   [08b_innovation_tests.sql](Query%20of%20Innovation/The%20Test%20all%20Innovation.sql)
-
-## Evidence Screenshots (screenshot of innovation/):
-
-*   [Dashboard Test Output](screenshot%20of%20innovation/7%20the%20Dashboard%20Test.png)
-*   [Health Alerts Output](screenshot%20of%20innovation/v_health_alerts.png)
-*   [Productivity Rank Output](screenshot%20of%20innovation/fn_animal_productivity_rank.png)
-*   [Production Trend Output](screenshot%20of%20innovation/v_production_trend.png)
-*   [Daily Brief Output](screenshot%20of%20innovation/Object%205%20proc_generate_daily_brief.png)
-*   [Compilation Evidence](screenshot%20of%20innovation/phase7_innovation_compilation.png)
-
 
 
 # Phase VII — Documentation, Innovation & Presentation
@@ -179,27 +157,21 @@ This phase contains the innovation component, which includes database views, fun
 
 ## SQL Scripts (`Query of Innovation/`):
 
-*   [v_farm_dashboard.sql](Query%20of%20Innovation/v_farm_dashboard)
-*   [v_health_alerts.sql](Query%20of%20Innovation/v_health_alerts)
-*   [fn_animal_productivity_rank.sql](Query%20of%20Innovation/Object%203%3A%20fn_animal_productivity_rank)
-*   [v_production_trend.sql](Query%20of%20Innovation/Object%204%3A%20v_production_trend)
-*   [proc_generate_daily_brief.sql](Query%20of%20Innovation/Object%205%3A%20proc_generate_daily_brief)
-*   [08b_innovation_tests.sql](Query%20of%20Innovation/The%20Test%20all%20Innovation)
+*   [v_farm_dashboard](./Query%20of%20Innovation/v_farm_dashboard)
+*   [v_health_alerts](./Query%20of%20Innovation/v_health_alerts)
+*   [fn_animal_productivity_rank](./Query%20of%20Innovation/Object%203%3A%20fn_animal_productivity_rank)
+*   [v_production_trend](./Query%20of%20Innovation/Object%204%3A%20v_production_trend)
+*   [proc_generate_daily_brief](./Query%20of%20Innovation/Object%205%3A%20proc_generate_daily_brief)
+*   [08b_innovation_tests](./Query%20of%20Innovation/The%20Test%20all%20Innovation)
 
 ## Evidence Screenshots (`screenshot of innovation/`):
 
-*   [Dashboard Test Output.png](screenshot%20of%20innovation/7%20the%20Dashboard%20Test.png)
-*   [Health Alerts Output.png](screenshot%20of%20innovation/v_health_alerts.png)
-*   [Productivity Rank Output.png](screenshot%20of%20innovation/fn_animal_productivity_rank)
-*   [Production Trend Output.png](screenshot%20of%20innovation/v_production_trend.png)
-*   [Daily Brief Output.png](screenshot%20of%20innovation/Object%205%20proc_generate_daily_brief.png)
-*   [Compilation Evidence.png](screenshot%20of%20innovation/phase7_innovation_compilation.png)
-
-
-
-
-
-
+*   [Dashboard Test Output](./screenshot%20of%20innovation/7%20the%20Dashboard%20Test.png)
+*   [Health Alerts Output](./screenshot%20of%20innovation/v_health_alerts.png)
+*   [Productivity Rank Output](./screenshot%20of%20innovation/fn_animal_productivity_rank)
+*   [Production Trend Output](./screenshot%20of%20innovation/v_production_trend.png)
+*   [Daily Brief Output](./screenshot%20of%20innovation/Object%205%20proc_generate_daily_brief.png)
+*   [Compilation Evidence](./screenshot%20of%20innovation/phase7_innovation_compilation.png)
 
 
 
