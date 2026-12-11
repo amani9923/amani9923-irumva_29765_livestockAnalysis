@@ -179,19 +179,3 @@ This phase contains the innovation component, which includes database views, fun
 
 
 
-*   [fn_animal_productivity_rank.sql](./Query%20of%20Innovation/fn_animal_productivity_rank.sql)
-*   [v_production_trend.sql](./Query%20of%20Innovation/v_production_trend.sql)
-*   [proc_generate_daily_brief.sql](./Query%20of%20Innovation/proc_generate_daily_brief.sql)
-
-
-
-
-
-
-
-
-  
-
-
-
-
