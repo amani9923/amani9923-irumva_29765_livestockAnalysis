@@ -1,16 +1,13 @@
+PROJECT PROPOSAL
 
- PROJECT PROPOSAL
+Project Title: Livestock Production and Productivity Analysis System
 
- Project Title: Livestock Production and Productivity Analysis System
-
-Student Name:  Irumva Amani  
+Student Name: Irumva Amani  
 Student ID: 29765  
-**Course:** INSY 8311 – Database Development with PL/SQL  
-**Instructor:** Eric Maniraguha  
+Course: INSY 8311 – Database Development with PL/SQL  
+Instructor: Eric Maniraguha
 
----
-
-## 1. Problem Statement
+1. PROBLEM STATEMENT
 
 Livestock farming plays an important role in food production and rural income. However, many small and medium-sized farms face challenges in managing their animals and improving production.
 
@@ -20,7 +17,7 @@ As a result, farm managers find it difficult to monitor animal performance and i
 
 Without a central database, it becomes harder to manage farm records, monitor production changes, and make good decisions about breeding, feeding, and animal health.
 
-## 2. Proposed Solution
+2. PROPOSED SOLUTION
 
 This project will develop a Livestock Production and Productivity Analysis System using Oracle Database and PL/SQL. The system will provide one central database for storing and managing livestock information.
 
@@ -30,7 +27,7 @@ PL/SQL procedures, functions, cursors, triggers, and exception handling will be 
 
 The system will also provide reports that help farm managers understand animal performance, production levels, and feeding costs.
 
-## 3. Data Source
+3. DATA SOURCE
 
 The project will use an open agricultural dataset obtained from Kaggle for livestock production and productivity analysis.
 
@@ -40,69 +37,67 @@ The dataset will be reviewed before implementation to confirm which fields and r
 
 The data will be organized and imported into the Oracle database according to the planned database structure.
 
-## 4. Planned Database Tables
+4. PLANNED DATABASE TABLES
 
-The database will contain the following main tables:
-
-**1. FARM_UNITS**
+1. FARM_UNITS
 
 Stores information about different farm sections, barns, or units. It will help identify where animals are kept and where feeding and production activities take place.
 
-**2. LIVESTOCK_REGISTRY**
+2. LIVESTOCK_REGISTRY
 
 Stores information about individual animals, including Tag ID, breed, birth date, gender, farm unit, and parents' identification numbers.
 
-**3. PRODUCTION_LOG**
+3. PRODUCTION_LOG
 
 Stores daily production records for each animal, including milk production or meat weight and the date of collection or measurement.
 
-**4. HEALTH_INTERVENTIONS**
+4. HEALTH_INTERVENTIONS
 
 Stores animal health records, including medical conditions, treatments, drug dosages, treatment dates, and the veterinarian responsible for the treatment.
 
-**5. BREEDING_LOG**
+5. BREEDING_LOG
 
 Stores breeding information, including insemination dates, sire details, pregnancy check dates, and expected birth dates.
 
-**6. FEED_CONSUMPTION**
+6. FEED_CONSUMPTION
 
 Stores information about the feed given to animals or animal groups, including feed types, quantities, dates, and costs.
 
-## 5. Planned PL/SQL Features
+5. PLANNED PL/SQL FEATURES
 
 The project will use different PL/SQL features to manage data and automate database operations.
 
-### 5.1 Stored Procedure – LOG_DAILY_YIELD
+5.1 Stored Procedure – LOG_DAILY_YIELD
 
 This procedure will record daily production for an animal. It will receive the animal's Tag ID, production date, and yield quantity, then save the information in the PRODUCTION_LOG table.
 
 It will also check that the animal exists and that the production quantity is valid before saving the record.
 
-### 5.2 Stored Function – GET_FEED_EFFICIENCY
+5.2 Stored Function – GET_FEED_EFFICIENCY
 
 This function will calculate feed efficiency by comparing the amount of feed consumed with the animal's production output.
 
 It will help identify animals that produce more with less feed and those that require more feed to achieve the same production level.
 
-### 5.3 Cursor – GENERATE_HEALTH_REPORT
+5.3 Cursor – GENERATE_HEALTH_REPORT
 
 This cursor will retrieve health records from the HEALTH_INTERVENTIONS table and generate a report showing animals that are currently receiving treatment.
 
 The report will help farm managers identify animals under medication and check applicable withdrawal periods before milk or meat is used or sold.
 
-### 5.4 Database Trigger – VALIDATE_BREEDING_AGE
+5.4 Database Trigger – VALIDATE_BREEDING_AGE
 
 This trigger will check an animal's age before a new breeding record is inserted into the BREEDING_LOG table.
 
 It will prevent breeding records from being created for animals that have not reached the required breeding age.
 
-### 5.5 Exception Handling and Audit Logging
+5.5 Exception Handling and Audit Logging
 
 Exception handling will be included in the PL/SQL programs to manage errors such as duplicate records, invalid animal IDs, negative production values, and missing information.
 
 An audit log will also be used to record important database errors and activities. This will make it easier to identify problems and track changes in the database.
 
-## 6. Innovation: Power BI Analytics Dashboard
+6. INNOVATION: POWER BI ANALYTICS DASHBOARD
 
 The project will include a Power BI dashboard connected to the Oracle database. The dashboard will present livestock information and production results through charts, tables, and visual reports.
 
@@ -110,19 +105,19 @@ Instead of writing SQL queries to understand farm performance, managers will be 
 
 The dashboard will display:
 
-- **Total Livestock:** The total number of registered animals.
-- **Daily Production:** Changes in milk and meat production over time.
-- **Breed Performance:** Comparisons of production among different animal breeds.
-- **Feed Consumption:** The amount of feed consumed by animals or farm units.
-- **Feed Costs:** The amount spent on animal feeding.
-- **Health Records:** The number of animals receiving treatment and their health status.
-- **Production and Income Analysis:** Comparisons between production results, estimated income, and feeding costs.
+- Total Livestock: The total number of registered animals.
+- Daily Production: Changes in milk and meat production over time.
+- Breed Performance: Comparisons of production among different animal breeds.
+- Feed Consumption: The amount of feed consumed by animals or farm units.
+- Feed Costs: The amount spent on animal feeding.
+- Health Records: The number of animals receiving treatment and their health status.
+- Production and Income Analysis: Comparisons between production results, estimated income, and feeding costs.
 
 This dashboard will help farm managers understand production performance, identify animals with better results, monitor feeding expenses, and make decisions based on available data.
 
 The Oracle database will remain the main place where information is stored and managed, while Power BI will be used to present and analyze that information.
 
-## 7. Expected Outcomes
+7. EXPECTED OUTCOMES
 
 At the end of the project, the system is expected to provide:
 
@@ -134,13 +129,10 @@ At the end of the project, the system is expected to provide:
 6. A Power BI dashboard for viewing and analyzing livestock production.
 7. Better access to information for planning and managing farm activities.
 
-## 8. References
+8. REFERENCES
 
-1. Food and Agriculture Organization (FAO). (2023). *Global livestock production systems and data tracking metrics*. FAO Animal Production and Health Reports.
+1. Food and Agriculture Organization (FAO). (2023). Global livestock production systems and data tracking metrics. FAO Animal Production and Health Reports.
 
-2. Kaggle. (2024). *Dairy farming and livestock productivity records*. Kaggle Datasets. https://www.kaggle.com/
+2. Kaggle. (2024). Dairy farming and livestock productivity records. Kaggle Datasets. https://www.kaggle.com/
 
-3. Oracle Corporation. (2024). *Oracle Database PL/SQL Language Reference*. Oracle Help Center. https://docs.oracle.com/
-
-
-
+3. Oracle Corporation. (2024). Oracle Database PL/SQL Language Reference. Oracle Help Center. https://docs.oracle.com/
