@@ -1,7 +1,131 @@
- Project Title
-Livestock Production and Productivity Analysis System is
-a database application project that focuses on managing and analysing 
-livestock production and productivity information in Rwanda. The project will use
-Oracle Database and PL/SQL to store, organize, validate, and process livestock production records. 
-Oracle APEX will be used to develop a user-friendly interface where users can enter data, 
-search for information, view reports, and understand livestock production trends
+ Slide 1: Title Slide
+Title: Livestock Production and Productivity Analysis System
+Subtitle: Final Project Presentation
+
+Name: Irumva Amani
+
+Student ID: 29765
+
+Group: B
+
+Course: INSY 8311 Database Development with PL/SQL
+
+Database: tue_29765_irumva_livestock_db
+
+Slide 2: Phase I - Problem and Solution
+The Problem: Farms need to track animal health, milk, and feed. Doing this on paper causes errors.
+
+The Government Rule: No data changes are allowed on weekdays or public holidays.
+
+The Solution: A secure Oracle Database that stores all farm data and uses PL/SQL to enforce this rule.
+
+[Insert Image: business_process_diagram.png]
+
+Slide 3: Phase III - Database Setup
+We created a Pluggable Database named tue_29765_irumva_livestock_db.
+
+We created a Tablespace named LIVESTOCK_DATA to store our files on the hard drive.
+
+We built 8 core tables for farms, animals, milk, health, and feed.
+
+We used SQL Developer to enter and manage the data.
+
+Slide 4: Phase VI - Enforcing Rules with Triggers
+How we stop weekday changes: We created Database Triggers.
+
+Simple Triggers: Added to 7 tables to block changes on weekdays and holidays.
+
+Compound Trigger: Added to the production log. It blocks the rule, counts how many rows changed, and writes one single log entry.
+
+[Insert Image: phase6_05_tests.png]
+
+Slide 5: Phase VI - The Audit Log
+The Problem: When the database blocks a change on a Monday, it cancels the whole action. We still need to know someone tried to break the rule.
+
+The Solution: We used a feature called Autonomous Transaction.
+
+How it works: It saves the audit log in a separate transaction. Even if the main change fails and cancels, the log of the denied attempt stays saved.
+
+[Insert Image: 05_audit_log.png]
+
+Slide 6: Phase VI - Performance Testing
+We tested two ways to update data.
+
+Transaction A: Updated 862 rows at once. It was very fast.
+
+Transaction B: Used a loop to update 20 rows one by one. It was slower.
+
+Lesson Learned: Always update data in bulk instead of using loops.
+
+[Insert Image: phase6_06_tkprof_run.png]
+
+Slide 7: Phase VI - Security and SQL Injection
+Role Security: We created roles like app_reader. We tested a user with no privileges and proved they were blocked from seeing data.
+
+SQL Injection: We made an unsafe procedure using string joining.
+
+The Attack: We typed an injection code that returned all 862 animals.
+
+The Fix: We made a safe procedure using Bind Variables. The attack failed and returned zero rows.
+
+[Insert Image: 07b_injection_tests.png]
+
+Slide 8: Phase VII - Database Views and Functions
+The Goal: Make raw data easy to read for managers.
+
+We created 4 views and 2 procedures.
+
+Farm dashboard: Shows milk and feed per farm.
+
+Health alerts: Flags animals that need a vet.
+
+Productivity rank: Compares an animal to the farm average.
+
+Daily brief: Prints a summary report.
+
+[Insert Image: phase7_innovation_dashboard.png]
+
+Slide 9: Phase VII - Power BI Dashboard
+We connected Power BI Desktop to our Oracle Database Views.
+
+Why: To create visual charts for managers without writing SQL.
+
+The Dashboard:
+
+Bar Chart: Shows animals per farm.
+
+Pie Chart: Shows health status. It found 862 animals are never treated.
+
+Line Chart: Shows milk trends.
+
+[Insert Image: phase7_powerbi_dashboard.png]
+
+Slide 10: Phase VII - Enterprise Monitoring
+We used Oracle Enterprise Manager to check database health.
+
+Performance Dashboard: Showed zero incidents and healthy CPU usage.
+
+Storage Dashboard: We verified our tables are physically saved on the C drive.
+
+[Insert Image: phase7_oem_monitoring.png]
+
+Slide 11: Phase VII - Documentation
+Data Dictionary: A complete list of all tables, columns, and keys.
+
+Entity Relationship Diagram (ERD): A drawing that shows how the 8 tables connect.
+
+One farm has many animals.
+
+One animal has many production logs and health records.
+
+[Insert Image: ERD Diagram]
+
+Slide 12: Conclusion
+Rules: I learned how to use triggers to enforce business rules.
+
+Safety: I learned how to protect data using bind variables.
+
+Visuals: I learned how to connect database views to Power BI.
+
+Monitoring: I learned how to use Oracle Enterprise Manager.
+
