@@ -186,6 +186,14 @@ This phase contains the innovation component, which includes database views, fun
 *   [Productivity Rank Output](./screenshot%20of%20innovation/fn_animal_productivity_rank.png)
 *   [Production Trend Output](./screenshot%20of%20innovation/v_production_trend.png)
 *   [Daily Brief Output](./screenshot%20of%20innovation/Object%205%20proc_generate_daily_brief.png)
+
+
+
+
+Source code: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/Query%20of%20Innovation
+Innovation screenshots: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/screenshot%20of%20innovation
+Power BI dashboard: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/BI_Screenshot
+OEM monitor: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/oem_sql_monitor
 *   [Compilation Evidence](./screenshot%20of%20innovation/phase7_innovation_compilation.png)
 
 
