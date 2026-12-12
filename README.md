@@ -165,88 +165,62 @@ This phase covers the implementation of database triggers to enforce complex bus
 
 
 
-
-# Phase VII — Documentation, Innovation & Presentation
-
-This phase contains the innovation component, which includes database views, functions, and procedures designed to turn raw data into decision-ready reports.
-
-## SQL Scripts (`Query of Innovation/`):
-
-*   [v_farm_dashboard.sql](./Query%20of%20Innovation/v_farm_dashboard.sql)
-*   [v_health_alerts.sql](./Query%20of%20Innovation/v_health_alerts.sql)
-*   [fn_animal_productivity_rank.sql](./Query%20of%20Innovation/Object%203%3A%20fn_animal_productivity_rank.sql)
-*   [v_production_trend.sql](./Query%20of%20Innovation/Object%204%3A%20v_production_trend.sql)
-*   [proc_generate_daily_brief.sql](./Query%20of%20Innovation/Object%205%3A%20proc_generate_daily_brief.sql)
-*   [08b_innovation_tests.sql](./Query%20of%20Innovation/The%20Test%20all%20Innovation.sql)
-
-## Evidence Screenshots (`screenshot of innovation/`):
-
-*   [Dashboard Test Output](./screenshot%20of%20innovation/7%20the%20Dashboard%20Test.png)
-*   [Health Alerts Output](./screenshot%20of%20innovation/v_health_alerts.png)
-*   [Productivity Rank Output](./screenshot%20of%20innovation/fn_animal_productivity_rank.png)
-*   [Production Trend Output](./screenshot%20of%20innovation/v_production_trend.png)
-*   [Daily Brief Output](./screenshot%20of%20innovation/Object%205%20proc_generate_daily_brief.png)
-
-
-
-
-Source code: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/Query%20of%20Innovation
-Innovation screenshots: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/screenshot%20of%20innovation
-Power BI dashboard: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/BI_Screenshot
-OEM monitor: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/tree/main/Phase%20VII/oem_sql_monitor
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Phase VII folder
 
 README: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/README.md
 
 Query of Innovation (SQL source code)
+
+
 2. Object 3, fn_animal_productivity_rank: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/Query%20of%20Innovation/Object%203%3A%20fn_animal_productivity_rank.sql
+
+
 3. Object 4, v_production_trend: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/Query%20of%20Innovation/Object%204%3A%20v_production_trend.sql
+
+
+
 4. Object 5, proc_generate_daily_brief: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/Query%20of%20Innovation/Object%205%3A%20proc_generate_daily_brief.sql
+
+
+
 5. The Test all Innovation: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/Query%20of%20Innovation/The%20Test%20all%20Innovation.sql
+
+
+
 6. v_farm_dashboard: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/Query%20of%20Innovation/v_farm_dashboard.sql
+
+
 7. v_health_alerts: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/Query%20of%20Innovation/v_health_alerts.sql
 
 Screenshot of innovation
+
+
 8. Evidence PDF: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/screenshot%20of%20innovation/Screenshot%20%20of%20Evidence%20INNoVATION.pdf
+
+
 9. Dashboard test: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/screenshot%20of%20innovation/7%20the%20Dashboard%20Test.png
+
 10. Object 5 screenshot: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/screenshot%20of%20innovation/Object%205%20proc_generate_daily_brief.png
+
 11. fn_animal_productivity_rank: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/screenshot%20of%20innovation/fn_animal_productivity_rank
+
 12. Innovation compilation: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/screenshot%20of%20innovation/phase7_innovation_compilation.png
+
+
 13. v_health_alerts: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/screenshot%20of%20innovation/v_health_alerts.png
+
+
 14. v_production_trend: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/screenshot%20of%20innovation/v_production_trend.png
 
 BI screenshot
+
 15. Power BI dashboard: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/BI_Screenshot/BI.png
 
 OEM SQL monitor
+
 16. OEM: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/oem_sql_monitor/OEM.png
+
+
 17. OEM 2: https://github.com/amani9923/amani9923-irumva_29765_livestockAnalysis/blob/main/Phase%20VII/oem_sql_monitor/OEM%202.png
 *   [Compilation Evidence](./screenshot%20of%20innovation/phase7_innovation_compilation.png)
 
